@@ -1,0 +1,44 @@
+name: Perbarui snapshot YouTube
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Ambil data channel YouTube
+        run: python3 scripts/youtube-snapshot.py
+
+      - name: Simpan perubahan
+        id: commit
+        run: |
+          if git diff --quiet -- assets/youtube.json; then
+            echo "Tidak ada perubahan."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/youtube.json
+          git commit -m "Perbarui snapshot video YouTube"
+          git push
+
+      - name: Minta GitHub Pages membangun ulang
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -sS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" || true

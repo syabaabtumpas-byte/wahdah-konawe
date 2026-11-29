@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "channel": {
+    "id": "UCkz0S919EuqSkT5Rn4n215Q",
+    "name": "Wahdah Islamiyah Konawe",
+    "url": "https://www.youtube.com/@wahdahkonawe",
+    "handle": "@wahdahkonawe"
+  },
+  "live": {
+    "active": false,
+    "videoId": null,
+    "url": "https://www.youtube.com/@wahdahkonawe/live"
+  },
+  "videos": [
+    {
+      "id": "nlp9BnVt6XE",
+      "title": "Kajian Rutin \"Perhiasan Penuntut Ilmu\" Ustad Ibrahim Basir",
+      "published": "2026-10-12T22:59:21+00:00",
+      "thumbnail": "https://i3.ytimg.com/vi/nlp9BnVt6XE/hqdefault.jpg"
+    },
+    {
+      "id": "0_yQrscjYMI",
+      "title": "Ta'lim Ba'da Maghrib Bersama Ustadz Syaiful Yusuf, Lc., MA",
+      "published": "2026-06-26T23:35:26+00:00",
+      "thumbnail": "https://i1.ytimg.com/vi/0_yQrscjYMI/hqdefault.jpg"
+    },
+    {
+      "id": "r3ab40-A4O0",
+      "title": "Ta'lim Ba'da Maghrib Ustadz Syaiful Yusuf, Lc., MA",
+      "published": "2026-06-25T23:13:08+00:00",
+      "thumbnail": "https://i3.ytimg.com/vi/r3ab40-A4O0/hqdefault.jpg"
+    },
+    {
+      "id": "3gDr6HSNlXw",
+      "title": "Ta'lim Spesial Muharram Oleh Ustadz Syaiful Yusuf, Lc., MA",
+      "published": "2026-06-24T23:36:50+00:00",
+      "thumbnail": "https://i4.ytimg.com/vi/3gDr6HSNlXw/hqdefault.jpg"
+    },
+    {
+      "id": "K8bxzD2c3KM",
+      "title": "PENAMATAN KE 13 YPWI KONAWE",
+      "published": "2026-06-21T16:44:01+00:00",
+      "thumbnail": "https://i4.ytimg.com/vi/K8bxzD2c3KM/hqdefault.jpg"
+    },
+    {
+      "id": "rpk0TR7fxM4",
+      "title": "Qurban 2026 Wahdah Islamiyah Konawe #konawekita #DakwahKonawe",
+      "published": "2026-05-30T11:42:44+00:00",
+      "thumbnail": "https://i3.ytimg.com/vi/rpk0TR7fxM4/hqdefault.jpg"
+    }
+  ],
+  "checkedAt": 1795933209,
+  "snapshot": true,
+  "stale": false
+}

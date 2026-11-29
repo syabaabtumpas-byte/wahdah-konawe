@@ -346,6 +346,20 @@
       ytFallback();
     };
 
+    /* Tanpa server (GitHub Pages): pakai snapshot statis assets/youtube.json. */
+    var ytSnapshot = function () {
+      fetch("assets/youtube.json", { cache: "no-cache" })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (!data || !data.channel) {
+            ytUnavailable();
+            return;
+          }
+          ytRender(data);
+        })
+        .catch(function () { ytUnavailable(); });
+    };
+
     var ytLoad = function () {
       // Batas 8 detik di sisi browser supaya status tidak menggantung.
       var controller = window.AbortController ? new AbortController() : null;
@@ -359,8 +373,8 @@
         .then(function (res) { return res.ok ? res.json() : { ok: false, missing: res.status === 404 }; })
         .then(function (data) {
           if (data && data.missing) {
-            // Tanpa server (mis. hosting statis): tampilkan ajakan ke channel, tanpa mencoba terus.
-            ytUnavailable();
+            // Tanpa server (mis. GitHub Pages): tampilkan snapshot video terbaru.
+            ytSnapshot();
             return;
           }
           if (!data || data.pending) {
