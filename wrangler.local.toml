@@ -1,0 +1,20 @@
+# Uji lokal: npx wrangler dev --config wrangler.local.toml --local --port 8787
+name = "wahdah-konawe-local"
+main = "worker/index.js"
+compatibility_date = "2025-06-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "wahdah-konawe-local"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "wahdah-konawe-local"
+
+[vars]
+ADMIN_USERNAME = "admin"

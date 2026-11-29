@@ -9,3 +9,10 @@ review-shots/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Deployment & uji lokal
+dist/
+.dev.vars
+.admin-password.tmp
+.wrangler/
+node_modules/
