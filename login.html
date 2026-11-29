@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk Admin — DPD Wahdah Islamiyah Konawe</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#128e9e" />
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="assets/img/favicon-64.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..700;1,400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css?v=14" />
+</head>
+<body class="auth-page">
+  <header class="auth-head shell">
+    <a class="auth-brand" href="index.html" aria-label="Wahdah Islamiyah Konawe">
+      <img src="assets/img/logo-wi.png" alt="Logo Wahdah Islamiyah Konawe" />
+      <span>Wahdah Islamiyah Konawe</span>
+    </a>
+    <a class="auth-back" href="index.html">← Beranda</a>
+  </header>
+
+  <main class="auth-main shell">
+    <section class="auth-card">
+      <p class="mono">Area Pengelola</p>
+      <h1>Masuk Admin</h1>
+      <p>Halaman ini disediakan bagi pengurus yang mengelola tulisan dan foto situs DPD Wahdah Islamiyah Konawe.</p>
+
+      <form class="auth-form" id="loginForm">
+        <div class="auth-field">
+          <label for="user">Nama pengguna</label>
+          <input id="user" name="user" type="text" autocomplete="username" required />
+        </div>
+        <div class="auth-field">
+          <label for="pass">Kata sandi</label>
+          <input id="pass" name="pass" type="password" autocomplete="current-password" required />
+        </div>
+        <button class="auth-submit" type="submit">Masuk</button>
+        <p class="auth-status" id="loginStatus" role="status"></p>
+      </form>
+
+      <p class="auth-note">
+        Lupa kata sandi? Minta pengelola Medikom mengatur ulang melalui berkas <code>admin.json</code>
+        di server, atau atur ulang lewat variabel <code>ADMIN_PASSWORD</code> saat pertama kali memasang.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    var form = document.getElementById('loginForm');
+    var statusBox = document.getElementById('loginStatus');
+    var submit = form.querySelector('button[type="submit"]');
+    var nextHash = new URLSearchParams(location.search).get('next') || '';
+    var target = 'admin.html' + (/^#hal-/.test(nextHash) ? nextHash : '');
+
+    fetch('/api/session', { cache: 'no-store' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (session) { if (session && session.ok) location.replace(target); });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      submit.disabled = true;
+      statusBox.textContent = 'Memeriksa…';
+
+      fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: document.getElementById('user').value.trim(),
+          password: document.getElementById('pass').value
+        })
+      })
+        .then(function (res) { return res.json().then(function (json) { return { res: res, json: json }; }); })
+        .then(function (out) {
+          if (!out.res.ok) throw new Error(out.json.error || 'Gagal masuk.');
+          location.replace(target);
+        })
+        .catch(function (err) {
+          statusBox.textContent = err.message || 'Gagal masuk. Coba lagi.';
+          submit.disabled = false;
+        });
+    });
+  </script>
+</body>
+</html>

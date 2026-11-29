@@ -1,0 +1,11 @@
+# Kredensial panel admin & cadangan lokal
+admin.json
+content.json.bak
+
+# Berkas gambar pratinjau internal
+review-shots/
+
+# Sisa runtime Python / macOS
+__pycache__/
+*.pyc
+.DS_Store

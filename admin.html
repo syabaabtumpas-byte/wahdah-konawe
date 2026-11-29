@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin — DPD Wahdah Islamiyah Konawe</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#128e9e" />
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="assets/img/favicon-64.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/admin.css?v=2" />
+</head>
+<body class="adm">
+  <header class="adm-head">
+    <div class="adm-head-inner">
+      <a class="adm-brand" href="index.html">
+        <img src="assets/img/logo-wi.png" alt="" />
+        <span>Wahdah Islamiyah Konawe</span>
+      </a>
+      <p class="adm-tag mono">Panel Admin</p>
+      <div class="adm-head-actions">
+        <a class="adm-ghost" href="index.html" target="_blank" rel="noopener">Lihat situs ↗</a>
+        <button class="adm-ghost" type="button" id="passwordBtn">Kata sandi</button>
+        <button class="adm-ghost" type="button" id="logoutBtn">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="adm-body">
+    <aside class="adm-side">
+      <p class="adm-side-label mono">Bagian halaman</p>
+      <nav id="admNav" aria-label="Bagian konten"></nav>
+      <div class="adm-side-foot">
+        <button class="adm-reset" type="button" id="resetBtn">Kembalikan teks bawaan</button>
+        <p class="adm-note">Perubahan langsung tampil di situs setelah disimpan.</p>
+      </div>
+    </aside>
+
+    <main class="adm-main">
+      <div class="adm-intro">
+        <h1>Kelola isi situs</h1>
+        <p>Ubah semua tulisan dan ganti foto di halaman utama maupun di setiap halaman detail agenda, pilar, lembaga, dan kabar. Teks yang dikosongkan akan kembali ke isi bawaan.</p>
+        <p class="adm-session mono" id="sessionInfo"></p>
+      </div>
+
+      <form id="contentForm" novalidate></form>
+
+      <div class="adm-savebar">
+        <div class="adm-save-state">
+          <strong id="saveMsg">Belum ada perubahan</strong>
+          <span class="mono" id="dirtyInfo"></span>
+        </div>
+        <button class="adm-save" type="submit" form="contentForm" id="saveBtn">Simpan Perubahan</button>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="adm-dialog" id="passwordDialog">
+    <form method="dialog" class="adm-dialog-form" id="passwordForm">
+      <h2>Ubah kata sandi</h2>
+      <p>Gunakan minimal 8 karakter.</p>
+      <label>Kata sandi saat ini<input type="password" id="passCurrent" autocomplete="current-password" required /></label>
+      <label>Kata sandi baru<input type="password" id="passNext" autocomplete="new-password" minlength="8" required /></label>
+      <p class="adm-dialog-msg" id="passwordMsg" role="status"></p>
+      <div class="adm-dialog-actions">
+        <button type="button" class="adm-ghost" id="passwordCancel">Batal</button>
+        <button type="submit" class="adm-save">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="assets/halaman.js?v=2"></script>
+  <script src="assets/admin.js?v=6"></script>
+</body>
+</html>
