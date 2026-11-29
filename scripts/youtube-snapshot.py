@@ -121,6 +121,20 @@ def main():
         "stale": False,
     }
 
+    # Jangan ubah berkas bila datanya sama, supaya tidak ada commit kosong.
+    if os.path.exists(OUT):
+        try:
+            with open(OUT, "r", encoding="utf-8") as old_file:
+                old = json.load(old_file)
+            if (
+                old.get("channel") == data["channel"]
+                and old.get("videos") == data["videos"]
+                and old.get("live") == data["live"]
+            ):
+                data["checkedAt"] = old.get("checkedAt", data["checkedAt"])
+        except Exception:
+            pass
+
     tmp = OUT + ".tmp"
     with open(tmp, "w", encoding="utf-8") as handle:
         json.dump(data, handle, ensure_ascii=False, indent=2)
