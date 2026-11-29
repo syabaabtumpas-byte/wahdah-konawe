@@ -356,8 +356,13 @@
         cache: "no-store",
         signal: controller ? controller.signal : undefined,
       })
-        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (res) { return res.ok ? res.json() : { ok: false, missing: res.status === 404 }; })
         .then(function (data) {
+          if (data && data.missing) {
+            // Tanpa server (mis. hosting statis): tampilkan ajakan ke channel, tanpa mencoba terus.
+            ytUnavailable();
+            return;
+          }
           if (!data || data.pending) {
             // Server sedang menyiapkan data di latar belakang: coba lagi cepat.
             ytPending += 1;
