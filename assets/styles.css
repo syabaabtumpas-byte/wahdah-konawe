@@ -462,7 +462,36 @@ body.menu-open .menu-overlay { opacity: 1; visibility: visible; transform: none;
   letter-spacing: 0.01em;
 }
 
+.hero-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.hero-sosmed { display: flex; align-items: center; gap: 9px; }
+.hero-sosmed .mono {
+  margin-right: 3px;
+  font-size: 8px;
+  letter-spacing: 0.24em;
+  color: rgba(244, 239, 230, 0.55);
+}
+.sosmed-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 239, 230, 0.38);
+  color: var(--bone);
+  background: rgba(6, 39, 46, 0.22);
+  transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s var(--ease);
+}
+.sosmed-btn svg { width: 17px; height: 17px; }
+.sosmed-btn:hover,
+.sosmed-btn:focus-visible {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
 
 .hero-stats { display: flex; gap: clamp(20px, 2.4vw, 34px); }
 .hero-stats li { display: flex; flex-direction: column; gap: 2px; }
@@ -1255,8 +1284,12 @@ h2 em { font-style: italic; color: var(--amber-deep); }
   .hero-eyebrow { font-size: 8.5px; letter-spacing: 0.18em; }
   .hero-arabic { font-size: 14.5px; }
   .hero-lead { font-size: 14px; }
+  .hero-cta { gap: 16px; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .hero-actions .btn { width: 100%; }
+  .hero-sosmed { gap: 8px; }
+  .sosmed-btn { width: 44px; height: 44px; }
+  .sosmed-btn svg { width: 18px; height: 18px; }
   .hero-stats { gap: 20px; justify-content: space-between; }
   .hero-stats strong { font-size: 15px; }
 

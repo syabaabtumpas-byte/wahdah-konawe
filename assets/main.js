@@ -43,10 +43,12 @@
         var attr = el.getAttribute("data-attr");
         if (attr) { el.setAttribute(attr, value); return; }
         if (el.tagName === "IMG") { el.setAttribute("src", value); return; }
-        var prefix = el.getAttribute("data-href");
+        var hasHref = el.hasAttribute("data-href");
+        var prefix = el.getAttribute("data-href") || "";
+        if (hasHref) el.setAttribute("href", prefix + value);
+        if (el.hasAttribute("data-href-only")) return;
         if (el.getAttribute("data-type") === "html") el.innerHTML = value;
         else el.textContent = value;
-        if (prefix) el.setAttribute("href", prefix + value);
       });
     });
     if (fields["ticker.items"]) renderTicker(fields["ticker.items"]);

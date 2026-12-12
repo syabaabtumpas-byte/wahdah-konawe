@@ -207,6 +207,26 @@
       ]
     },
     {
+      title: "Media sosial",
+      fields: [
+        text(
+          "sosmed.facebook",
+          "Facebook — tautan",
+          "Ikon Facebook di beranda. Contoh: https://www.facebook.com/wahdahkonawe"
+        ),
+        text(
+          "sosmed.instagram",
+          "Instagram — tautan",
+          "Ikon Instagram di beranda. Contoh: https://www.instagram.com/wahdahkonawe/"
+        ),
+        text(
+          "sosmed.youtube",
+          "YouTube — tautan",
+          "Ikon YouTube di beranda. Contoh: https://www.youtube.com/@wahdahkonawe"
+        )
+      ]
+    },
+    {
       title: "Kontak & footer",
       fields: [
         html("kontak.title", "Judul bagian"),
@@ -293,6 +313,8 @@
         value = el.getAttribute("src") || "";
       } else if (el.getAttribute("data-attr")) {
         value = el.getAttribute(el.getAttribute("data-attr")) || "";
+      } else if (el.hasAttribute("data-href-only")) {
+        value = (el.getAttribute("data-href") || "") + (el.getAttribute("href") || "");
       } else if (el.getAttribute("data-type") === "html") {
         value = el.innerHTML.trim();
       } else {
@@ -654,6 +676,9 @@
         });
       }
       if (!defaults["youtube.channel"]) defaults["youtube.channel"] = "@wahdahkonawe";
+      if (!defaults["sosmed.facebook"]) defaults["sosmed.facebook"] = "https://www.facebook.com/wahdahkonawe";
+      if (!defaults["sosmed.instagram"]) defaults["sosmed.instagram"] = "https://www.instagram.com/wahdahkonawe/";
+      if (!defaults["sosmed.youtube"]) defaults["sosmed.youtube"] = "https://www.youtube.com/@wahdahkonawe";
       var saved = result[1] || {};
       Object.keys(saved).forEach(function (key) {
         if (typeof saved[key] === "string") defaults[key] = saved[key];
