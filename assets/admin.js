@@ -212,7 +212,7 @@
         text(
           "sosmed.facebook",
           "Facebook — tautan",
-          "Ikon Facebook di beranda. Contoh: https://www.facebook.com/wahdahkonawe"
+          "Ikon Facebook di beranda. Contoh: https://www.facebook.com/wahdahislamiyahkonawe"
         ),
         text(
           "sosmed.instagram",
