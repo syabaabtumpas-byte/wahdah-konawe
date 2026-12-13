@@ -212,17 +212,17 @@
         text(
           "sosmed.facebook",
           "Facebook — tautan",
-          "Ikon Facebook di beranda. Contoh: https://www.facebook.com/wahdahislamiyahkonawe"
+          "Dipakai untuk ikon di beranda dan label di bagian Kontak. Contoh: https://www.facebook.com/wahdahislamiyahkonawe"
         ),
         text(
           "sosmed.instagram",
           "Instagram — tautan",
-          "Ikon Instagram di beranda. Contoh: https://www.instagram.com/wahdahkonawe/"
+          "Dipakai untuk ikon di beranda dan label di bagian Kontak. Contoh: https://www.instagram.com/wahdahkonawe/"
         ),
         text(
           "sosmed.youtube",
           "YouTube — tautan",
-          "Ikon YouTube di beranda. Contoh: https://www.youtube.com/@wahdahkonawe"
+          "Dipakai untuk ikon di beranda dan label di bagian Kontak. Contoh: https://www.youtube.com/@wahdahkonawe"
         )
       ]
     },
@@ -235,7 +235,6 @@
         text("kontak.btn2", "Tombol 2"),
         html("kontak.address", "Alamat sekretariat"),
         text("kontak.email", "Alamat surel"),
-        html("kontak.media", "Media sosial", 'Isi dengan <span>Nama</span> untuk setiap media.'),
         text("foot.copy", "Hak cipta"),
         text("foot.manage", "Pengelola"),
         text("foot.tagline", "Tagline footer")

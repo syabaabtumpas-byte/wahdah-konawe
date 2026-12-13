@@ -1175,7 +1175,8 @@ h2 em { font-style: italic; color: var(--amber-deep); }
 .kontak-card p a { border-bottom: 1px solid rgba(111, 208, 219, 0.45); transition: color 0.3s; }
 .kontak-card p a:hover { color: var(--teal-soft); }
 .kontak-tags { display: flex; flex-wrap: wrap; gap: 7px; }
-.kontak-tags span {
+.kontak-tags span,
+.kontak-card .kontak-tags a {
   border: 1px solid var(--line-dark);
   padding: 4px 11px;
   font-size: 8.5px;
@@ -1183,6 +1184,12 @@ h2 em { font-style: italic; color: var(--amber-deep); }
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted-dark);
+  transition: color 0.3s, border-color 0.3s;
+}
+.kontak-card .kontak-tags a:hover,
+.kontak-card .kontak-tags a:focus-visible {
+  color: var(--teal-soft);
+  border-color: var(--teal-soft);
 }
 .kontak-mark {
   position: absolute;
